@@ -9,24 +9,27 @@ Notes + confirmed checklist (no AI)
 
 “No project has started yet” and “no work has started” count positively toward Work has not started. Requested work, eligibility, ownership, value and the remaining checks still need confirmation. No requested project does not qualify by itself.
 
-Notes stay in the browser and are not sent to an AI provider. Rule matching is limited: always review suggestions, especially negatives, mixed projects and unclear wording. Copy the CRM summary before closing or refreshing.
+Notes and saved leads stay in this browser and are not sent to an AI provider. Rule matching is limited: always review suggestions, especially negatives, mixed projects and unclear wording. Export a backup regularly.
 
-Vercel hosting: see DEPLOY_VERCEL.md. The build publishes only public/index.html. No environment variables or backend are required.
+Vercel hosting: see DEPLOY_VERCEL.md. The build publishes the static app, lead storage code and offline ZIP directory under public/. No environment variables or backend are required.
 
 Try a call
 
 1. Open Estimate_Desk.html in a current browser. It works offline. Start with Garage coating or select New lead. Use project facts only. Leave names, phone numbers, emails and street addresses in your approved CRM.
 2. Type “Owner confirmed, WA, 56 miles. Wants to replace 150 linear feet of wood fencing.” Check the detected project and quantity. The next question should ask about fence height.
+   To estimate distance offline, search by city or ZIP and choose a suggestion, or enter a property address containing a 5-digit ZIP code. The app compares that ZIP centroid with the Portland, Seattle and Van Nuys city centers. The address stays only in the current tab. If you use the result, verify the driving mileage manually before booking.
 3. Verify the assumed work and rate. Choose Edit rate to replace the US reference values with approved unit prices for this lead. With several projects, select each requested scope and check for overlap. Do not add an item the owner intends to handle.
 4. Review the highlighted question. Save answers under Project questions. Enter measurements and qualification decisions in the fields above. Answer text is included in the summary. Only the numeric fields control prices. Use the review checkboxes to confirm each detail.
 5. Choose CRM summary and copy the result before closing, refreshing or starting a new call. The app does not dial, record, listen, send notes, sync to a CRM or book anything. The appointment check validates a proposed time. Check the calendar separately.
+
+The live workspace follows five stages: Location, Project, Qualification, Appointment and Summary. Use Go to field in the Ask next card to jump to the relevant control. Appointment inputs unlock after the core screening requirements pass. Finish with Follow up, Do not proceed, Review summary or Submit to QA in the bottom action bar; Submit to QA remains disabled until the lead is ready.
 
 What the numbers mean
 
 • The range is an internal screening estimate. The linked national references cover 51 project types with a separate fencing replacement rate. Twelve project types require your own rates. Availability and local prices need verification. Prototype pricing changes apply to the active call only.
 • QA readiness measures ten checks. Verify each suggested answer by clicking the correct choice. Resolve all holds before offering times. The mileage setup uses a $3,000 default, a $2,500 local exception, $3,000 with a $3,500 preference at 45–80 miles, and $4,000 at 80–120 miles. Review the gap above 40 and below 45 miles, exactly 80 miles and distances over 120 miles.
 • Past acceptance describes real QA decisions for comparable leads. After verifying the scope and location for an unblocked lead, use Enter team results. Enter the total reviewed and the accepted count for the exact matching group shown. Example for testing only — 32 accepted from 40 reviewed yields 80%. Do not mix test counts and real results. Saving replaces that group’s previous counts. This demo uses 30 decisions as a display threshold. It cannot predict an individual lead’s outcome.
-• The demo uses local text matching, so recheck ambiguous notes and negatives. Read notes again rebuilds suggested fields and discards manual pricing. No raw call notes are saved by the app. Aggregated QA counts stay in this browser when local storage is available. Clear them under Rates & QA. Browser privacy settings can disable persistence.
+• The demo uses local text matching, so recheck ambiguous notes and negatives. Read notes again rebuilds suggested fields and discards manual pricing. Saved leads include raw call notes in browser storage; keep personal contact details in the approved CRM. The property-address field is not saved or exported. Aggregated QA counts stay in this browser when local storage is available. Clear them under Rates & QA. Browser privacy settings can disable persistence.
 
 Build the team version
 

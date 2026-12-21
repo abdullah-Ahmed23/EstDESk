@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Estimate Desk — Team Operations & QA Readiness Guide</title>
+<style>
+@page{size:Letter;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#dfe7ea;color:#14313d;font-family:Arial,Helvetica,sans-serif;line-height:1.42}
+.page{position:relative;width:8.5in;height:11in;margin:0 auto;background:#fff;padding:.58in .62in .5in;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:17px;color:#12313d}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#00796b;color:#fff;font-size:20px}.eyebrow{color:#00796b;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero{background:linear-gradient(145deg,#0b3d49 0%,#006f63 100%);color:#fff}.hero .brand{color:#fff}.hero h1{max-width:6.5in;margin:.95in 0 .22in;font-size:42px;line-height:1.04;letter-spacing:-.045em}.hero .lead{max-width:6.1in;color:#d8f3ed;font-size:18px}.hero .rule{width:1.1in;height:4px;margin:.36in 0;background:#f47b42;border-radius:8px}.hero .meta{position:absolute;left:.62in;bottom:.72in;color:#b8dad6;font-size:12px}.hero .promise{margin-top:.55in;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.hero .promise div{padding:15px;border:1px solid #ffffff35;border-radius:12px;background:#ffffff0d}.hero .promise b{display:block;color:#fff;font-size:16px}.hero .promise span{display:block;margin-top:4px;color:#c9e5e1;font-size:11px}
+h2{margin:.18in 0 .12in;font-size:27px;line-height:1.08;letter-spacing:-.035em;color:#102f3b}h3{margin:0 0 6px;font-size:15px;color:#006f63}p{margin:0 0 10px}.intro{font-size:14px;color:#526a76}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce5e8;padding-bottom:12px;margin-bottom:18px}.page-no{font-size:10px;color:#71848d}.footer{position:absolute;left:.62in;right:.62in;bottom:.22in;display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid #e4eaec;color:#74868f;font-size:9px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{padding:15px;border:1px solid #dce5e8;border-radius:12px;background:#f8fbfc}.card p,.card li{font-size:12px;color:#526a76}.card ul{margin:7px 0 0;padding-left:18px}.metric{font-size:29px;font-weight:800;color:#006f63}.metric-label{font-size:11px;color:#5a707b}.shot{display:block;width:100%;max-height:6.55in;object-fit:contain;object-position:top;border:1px solid #d5e0e4;border-radius:11px;box-shadow:0 7px 24px #153d4b18}.caption{margin-top:7px;color:#6b7d86;font-size:10px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px 0}.step{padding:10px 7px;border-radius:9px;background:#eaf7f3;color:#006f63;text-align:center;font-size:10px;font-weight:800}.step b{display:block;margin:auto auto 5px;width:22px;height:22px;padding-top:3px;border-radius:50%;background:#006f63;color:#fff}.callout{margin:12px 0;padding:12px 14px;border-left:4px solid #f47b42;background:#fff5ed;border-radius:0 9px 9px 0;font-size:12px;color:#714421}.control{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;margin-top:13px}.control div{padding:12px;border-radius:10px;background:#f3f7f8}.control b{display:block;font-size:12px}.control span{font-size:10px;color:#627781}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:7px;margin:17px 0}.flow div{padding:13px 8px;border-radius:10px;background:#eaf7f3;color:#005f55;text-align:center;font-size:11px;font-weight:800}.arrow{color:#f47b42;font-size:20px}.table{width:100%;border-collapse:collapse;margin-top:12px;font-size:11px}.table th,.table td{text-align:left;padding:9px;border-bottom:1px solid #dfe7ea;vertical-align:top}.table th{background:#edf6f4;color:#006f63}.formula{margin:16px 0;padding:17px;border-radius:12px;background:#103f49;color:#fff;text-align:center;font-size:15px}.formula b{color:#8be0cc}.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.checklist div{padding:10px;border:1px solid #dbe5e8;border-radius:9px;font-size:11px}.checklist div::before{content:'✓';display:inline-grid;place-items:center;width:20px;height:20px;margin-right:7px;border-radius:50%;background:#eaf7f3;color:#00796b;font-weight:800}.note{font-size:10px;color:#6d7f88}.avoid{background:#ffeded!important}.avoid h3{color:#9c3040}.good{background:#eaf7f3!important}.screen-label{display:inline-block;margin-bottom:8px;padding:4px 8px;border-radius:6px;background:#eaf7f3;color:#006f63;font-size:10px;font-weight:800}
+</style>
+</head>
+<body>
+
+<section class="page hero">
+  <div class="brand"><span class="mark">⌂</span>Estimate Desk</div>
+  <div class="eyebrow" style="margin-top:.65in;color:#8be0cc">Team operations guide</div>
+  <h1>Better calls.<br>Cleaner submissions.<br>Fewer avoidable rejections.</h1>
+  <div class="rule"></div>
+  <p class="lead">A practical guide to how Estimate Desk helps appointment setters collect complete information, apply consistent qualification rules, and send QA a review-ready lead.</p>
+  <div class="promise">
+    <div><b>Guide every call</b><span>One recommended question and a five-stage workflow.</span></div>
+    <div><b>Prevent weak submissions</b><span>Unconfirmed facts and hard stops cannot be hidden by a score.</span></div>
+    <div><b>Measure improvement</b><span>Track accepted and rejected outcomes using a consistent process.</span></div>
+  </div>
+  <div class="meta">Prepared for TB Constructions · December 21, 2026<br>Fictional lead information is used in every screenshot.</div>
+</section>
+
+<section class="page">
+  <div class="top"><div class="brand"><span class="mark">⌂</span>Estimate Desk</div><span class="page-no">02 / EXECUTIVE SUMMARY</span></div>
+  <div class="eyebrow">Why it matters</div>
+  <h2>A consistent call process before QA review</h2>
+  <p class="intro">Estimate Desk is an offline-first screening workspace for home-improvement calls. It does not replace QA judgment or book appointments automatically. It gives callers a repeatable way to capture the facts QA expects before a lead is submitted.</p>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card good"><h3>What the team gains</h3><ul><li>A shared five-stage workflow</li><li>One clear “Ask next” prompt</li><li>Confirmed answers separated from inferred notes</li><li>Project-value and mileage checks</li><li>Saved follow-up leads and exportable backups</li></ul></div>
+    <div class="card avoid"><h3>What it helps prevent</h3><ul><li>Submitting outside the service area</li><li>Sending work that already started</li><li>Missing owners or decision-makers</li><li>Unverified quantities and low project value</li><li>Booking from contradictory call notes</li></ul></div>
+  </div>
+  <div class="steps"><div class="step"><b>1</b>Location</div><div class="step"><b>2</b>Project</div><div class="step"><b>3</b>Qualification</div><div class="step"><b>4</b>Appointment</div><div class="step"><b>5</b>Summary</div></div>
+  <div class="control"><div><b>Caller</b><span>Records facts and explicitly confirms answers.</span></div><div><b>Estimate Desk</b><span>Calculates readiness and exposes holds.</span></div><div><b>QA team</b><span>Receives a structured summary for final review.</span></div></div>
+  <div class="callout"><b>Important:</b> The software can reduce process-driven rejection causes, but no rejection-rate improvement should be promised until the company compares real pre-launch and post-launch QA outcomes.</div>
+  <div class="footer"><span>Internal company guide · Screening support, not a guarantee of QA acceptance</span><span>Estimate Desk</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><div class="brand"><span class="mark">⌂</span>Estimate Desk</div><span class="page-no">03 / GUIDED CALL</span></div>
+  <div class="eyebrow">How the live workspace works</div>
+  <h2>The caller always knows what to do next</h2>
+  <p class="intro">Call notes suggest project details, but suggested facts do not earn readiness points until the caller confirms them. The progress bar shows the active stage, while the sticky “Ask next” card supplies the next useful question.</p>
+  <span class="screen-label">SCREENSHOT · PROJECT DISCOVERY</span>
+  <img class="shot" src="report-assets/01-guided-call-workflow.png" alt="Estimate Desk live call showing progress stages, Ask next guidance and QA readiness">
+  <p class="caption">The example lead is still in Project because the fence scope and suggested qualification answers require confirmation. Submit to QA is visibly disabled.</p>
+  <div class="footer"><span>Callers can use “Go to field” to move directly to the required control.</span><span>Estimate Desk</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><div class="brand"><span class="mark">⌂</span>Estimate Desk</div><span class="page-no">04 / LOCATION & VALUE</span></div>
+  <div class="eyebrow">Offline service-area support</div>
+  <h2>Check location, distance, and project value early</h2>
+  <p class="intro">The property search uses a bundled California, Oregon, and Washington ZIP directory. It selects the nearest Portland, Seattle, or Van Nuys market and calculates an approximate straight-line distance without sending the address to an online service.</p>
+  <span class="screen-label">SCREENSHOT · ZIP DISTANCE AND ESTIMATE</span>
+  <img class="shot" src="report-assets/02-offline-distance.png" alt="Offline ZIP distance result and internal project estimate">
+  <div class="callout">ZIP distance is an estimate. It stays pending until the caller verifies driving mileage, preventing an approximation from silently qualifying a lead.</div>
+  <div class="footer"><span>Reference prices support screening only; local scope and rates still require verification.</span><span>Estimate Desk</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><div class="brand"><span class="mark">⌂</span>Estimate Desk</div><span class="page-no">05 / QUALIFICATION</span></div>
+  <div class="eyebrow">Readiness and hard stops</div>
+  <h2>Only confirmed, qualifying answers unlock submission</h2>
+  <p class="intro">The app checks service area, verified scope, project value, ownership, decision-makers, timing, work status, eligibility, requested visit, and contact status. A hard stop overrides the percentage score.</p>
+  <span class="screen-label">SCREENSHOT · READY TO SEND</span>
+  <img class="shot" src="report-assets/03-ready-to-submit.png" alt="Confirmed qualification checks and enabled Submit to QA action">
+  <p class="caption">Once the required facts are confirmed, the appointment script becomes available and Submit to QA is enabled. The CRM summary preserves the same decision and review notes.</p>
+  <div class="footer"><span>Examples of hard stops include stop-contact requests, work already underway, or an out-of-area property.</span><span>Estimate Desk</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><div class="brand"><span class="mark">⌂</span>Estimate Desk</div><span class="page-no">06 / FOLLOW-UP OPERATIONS</span></div>
+  <div class="eyebrow">Lead continuity</div>
+  <h2>Keep incomplete calls organized instead of forcing submission</h2>
+  <p class="intro">Callers can mark a lead for follow-up, choose Do not proceed, review the summary, or submit to QA. Saved leads can be searched by reference, notes, project, and workflow status. Backups can be exported for approved storage.</p>
+  <span class="screen-label">SCREENSHOT · SAVED LEAD PIPELINE</span>
+  <img class="shot" src="report-assets/04-saved-leads.png" alt="Saved lead list with workflow status and search controls">
+  <div class="grid2" style="margin-top:13px"><div class="card"><h3>Operational benefit</h3><p>Incomplete calls become follow-up work rather than premature QA submissions.</p></div><div class="card"><h3>Privacy boundary</h3><p>Leads stay in that browser. Contact details should remain in the approved CRM, and backups must follow company policy.</p></div></div>
+  <div class="footer"><span>The static app does not create shared logins or central CRM synchronization.</span><span>Estimate Desk</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><div class="brand"><span class="mark">⌂</span>Estimate Desk</div><span class="page-no">07 / MEASURING RESULTS</span></div>
+  <div class="eyebrow">How to prove rejection reduction</div>
+  <h2>Measure the outcome—do not guess it</h2>
+  <p class="intro">Estimate Desk targets avoidable process errors. The actual effect depends on training, policy accuracy, call quality, market conditions, and consistent QA outcome recording.</p>
+  <div class="flow"><div>4-week baseline</div><span class="arrow">→</span><div>Team rollout</div><span class="arrow">→</span><div>4-week comparison</div></div>
+  <table class="table"><thead><tr><th>Measure weekly</th><th>Why it matters</th><th>Recommended definition</th></tr></thead><tbody>
+    <tr><td>QA rejection rate</td><td>Primary outcome</td><td>Rejected ÷ completed QA decisions</td></tr>
+    <tr><td>Missing-information rejection</td><td>Most directly affected</td><td>Rejections caused by incomplete or unverified facts</td></tr>
+    <tr><td>Out-of-area / low-value rejection</td><td>Tests location and estimate controls</td><td>Rejections caused by service area or minimum-value rules</td></tr>
+    <tr><td>First-pass acceptance</td><td>Shows submission quality</td><td>Accepted without caller rework ÷ completed decisions</td></tr>
+    <tr><td>Average handling time</td><td>Guards against added friction</td><td>Call start to final workflow outcome</td></tr>
+  </tbody></table>
+  <div class="formula"><b>Relative rejection reduction</b><br>((baseline rate − new rate) ÷ baseline rate) × 100</div>
+  <p class="note">Example only: a move from 30% rejected to 21% rejected is a 9 percentage-point decrease and a 30% relative reduction. Report both figures to avoid ambiguity.</p>
+  <h3 style="margin-top:18px">Launch checklist</h3>
+  <div class="checklist"><div>Confirm current mileage and minimum-value rules</div><div>Train callers on suggested vs confirmed answers</div><div>Define every QA rejection category</div><div>Use one random ID per submitted lead</div><div>Review outcomes weekly with supervisors</div><div>Update questions and rates when policy changes</div></div>
+  <div class="callout"><b>Management recommendation:</b> pilot with one team first, review rejected calls weekly, then expand only after the rules and caller prompts match actual QA decisions.</div>
+  <div class="footer"><span>Use comparable completed decisions; keep pending leads out of the denominator.</span><span>Estimate Desk</span></div>
+</section>
+
+</body>
+</html>

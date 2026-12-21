@@ -1,7 +1,7 @@
 'use strict';
 const LEAD_PREFIX = 'estimate_desk_lead_v1:';
 const ACTIVE_KEY = 'estimate_desk_active_v1';
-const STAGES = {draft:'Draft', follow_up:'Follow up', submitted:'Submitted to QA', accepted:'QA accepted', rejected:'QA rejected'};
+const STAGES = {draft:'Draft', follow_up:'Follow up', submitted:'Submitted to QA', accepted:'QA accepted', rejected:'QA rejected', not_proceed:'Do not proceed'};
 let leadId = null, leadRevision = 0, leadCreated = '', savedSnapshot = '', saveTimer = null;
 let storageFailed = false;
 
@@ -26,6 +26,7 @@ function validateLeadModel(raw){
   if(!['','CA','OR','WA','Other'].includes(result.st))throw new Error('Invalid state.');
   if(!['','Today','Future day'].includes(result.slotDay))throw new Error('Invalid appointment day.');
   for(const key of ['manual','separate','windowOk'])result[key]=raw[key]===true;
+  result.distanceApprox=raw.distanceApprox===true;
   result.leadRef=text(raw.leadRef??'',100);
   result.stage=Object.hasOwn(STAGES,raw.stage)?raw.stage:'draft';
   if(!Array.isArray(raw.projects)||raw.projects.length<1||raw.projects.length>8)throw new Error('Invalid project list.');
@@ -103,7 +104,7 @@ function loadLead(id){
   try{
     const record=validateLeadRecord(JSON.parse(localStorage.getItem(LEAD_PREFIX+id)));
     model=record.model;leadId=record.id;leadRevision=record.revision;leadCreated=record.createdAt;
-    savedSnapshot=JSON.stringify(model);inputNotes=false;clearTimeout(liveTimer);activeProject='';
+    savedSnapshot=JSON.stringify(model);inputNotes=false;clearTimeout(liveTimer);activeProject='';ownerAddress='';ownerDistance=null;
     $('notes').value=model.note;syncLeadFields();render();tab('call');
     try{localStorage.setItem(ACTIVE_KEY,id)}catch{}
     saveMessage('Saved lead opened');
@@ -161,7 +162,7 @@ function importLeadBackup(text){
 document.addEventListener('input',event=>{
   if(event.target.id==='leadSearch'){renderLeadList();return}
   if(event.target.id==='leadRef'){model.leadRef=event.target.value;topLabel()}
-  if(event.target.closest?.('#call')&&!['response','anyanswer','copyarea'].includes(event.target.id))queueLeadSave();
+  if(event.target.closest?.('#call')&&!['response','anyanswer','copyarea','ownerAddress'].includes(event.target.id))queueLeadSave();
 });
 document.addEventListener('change',event=>{
   if(event.target.id==='leadFilter'){renderLeadList();return}

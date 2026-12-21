@@ -7,6 +7,8 @@ new vm.Script(script);
 assert.ok(!html.includes('ai-review.js'));
 assert.ok(!html.includes('aiPanel'));
 assert.ok(!/\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(/.test(script));
+assert.ok(html.includes('<script src="zip-locations.js"></script>'));
+assert.ok(fs.statSync('zip-locations.js').size>100000,'Offline ZIP directory should be bundled');
 const core = script.slice(0, script.indexOf('const $='));
 const context = vm.createContext({assert, console});
 vm.runInContext(core + '\nlet model=blank();', context);
@@ -34,6 +36,9 @@ assert.equal(review(model).decision,'Needs information');
 for(const [key] of qaChecks)model.overrides[key]=true;
 assert.equal(review(model).pct,100);
 assert.equal(review(model).decision,'Ready to send');
+model.distanceApprox=true;
+assert.equal(review(model).decision,'Needs information','ZIP distance must be verified before sending');
+model.distanceApprox=false;
 model.flags.owner='';delete model.overrides.owner;
 assert.equal(review(model).decision,'Needs information');
 model.flags.owner='y';
@@ -72,7 +77,7 @@ const elements = new Map();
 function element(id) {
   if (!elements.has(id)) elements.set(id, {
     value:'', innerHTML:'', textContent:'', hidden:false, open:false, dataset:{},
-    addEventListener(){},focus(){},setAttribute(){},removeAttribute(){},
+    addEventListener(){},focus(){},scrollIntoView(){},setAttribute(){},removeAttribute(){},
     classList:{toggle(){}},
   });
   return elements.get(id);
@@ -85,6 +90,17 @@ const ui = vm.createContext({
 });
 vm.runInContext(script,ui);
 vm.runInContext(`
+const sampleZips={'97205':[45.5205,-122.7084,'Portland','OR'],'98101':[47.6101,-122.3344,'Seattle','WA'],'91401':[34.1794,-118.4324,'Van Nuys','CA']};
+const sampleChoices=Object.entries(sampleZips).map(([zip,p])=>({zip,city:p[2],state:p[3],search:(p[2]+' '+p[3]+' '+zip).toLowerCase()}));
+assert.equal(addressZip('123 Main St, Portland OR 97205-1234'),'97205');
+assert.equal(searchAddresses('Portl',sampleChoices)[0].zip,'97205');
+assert.equal(searchAddresses('981',sampleChoices)[0].city,'Seattle');
+assert.equal(searchAddresses('Van Nuys CA',sampleChoices)[0].zip,'91401');
+assert.equal(searchAddresses('x',sampleChoices).length,0);
+assert.equal(calculateDistance('97205',sampleZips).branch.id,'portland');
+assert.equal(calculateDistance('Seattle WA 98101',sampleZips).branch.id,'seattle');
+assert.equal(calculateDistance('91401',sampleZips).branch.id,'vannuys');
+assert.ok(calculateDistance('no zip',sampleZips).error);
 reset();model.note='Owner confirmed, WA, 56 miles. Wants to replace 150 linear feet of wood fencing. No project has started yet';
 $('notes').value=model.note;readNote(model);render();
 assert.ok($('checks').innerHTML.includes('Suggested · confirm'));
@@ -122,5 +138,27 @@ assert.equal(gd().decision,'Ready to send');
 selectPhase('n');
 vm.runInContext("assert.equal(gd().decision,'Do not send');",ui);
 selectPhase('y');
-vm.runInContext("assert.equal(gd().decision,'Ready to send');",ui);
+vm.runInContext(`
+assert.equal(gd().decision,'Ready to send');
+assert.equal(callStage(),3);
+assert.ok($('visit').innerHTML.includes('Available'));
+assert.ok($('callProgress').innerHTML.includes('aria-current="step"'));
+assert.ok($('callActions').innerHTML.includes('Submit to QA'));
+model.slotDay='Future day';model.slotStart='10:00';slot(true);progress();
+assert.equal(callStage(),4);
+`,ui);
+vm.runInContext("ownerDistance=calculateDistance('Seattle WA 98101',sampleZips);",ui);
+events.click({target:{closest:()=>({dataset:{act:'useDistance'}})}});
+vm.runInContext(`
+assert.equal(model.st,'WA');
+assert.equal(model.distanceApprox,true);
+assert.equal(gd().decision,'Needs information');
+assert.ok(crm().includes('verify driving mileage'));
+assert.equal(callStage(),0);
+assert.ok($('visit').innerHTML.includes('Locked'));
+`,ui);
+events.input({target:{id:'miles',value:'12'}});
+vm.runInContext("assert.equal(model.distanceApprox,false);assert.equal(gd().decision,'Ready to send');",ui);
+events.click({target:{closest:()=>({dataset:{act:'outcome:submitted'}})}});
+vm.runInContext("assert.equal(model.stage,'submitted');",ui);
 console.log('Passed: Not started clears the work-status hold; Already started blocks sending.');

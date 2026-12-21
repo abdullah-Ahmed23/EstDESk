@@ -1,0 +1,341 @@
+﻿Area,Project,Number,Question
+Rooms & remodeling,Kitchen remodel,1,What would you like to change in the kitchen?
+Rooms & remodeling,Kitchen remodel,2,Is this a full remodel or just a few updates?
+Rooms & remodeling,Kitchen remodel,3,Roughly how big is the kitchen?
+Rooms & remodeling,Kitchen remodel,4,Are you moving any appliances or plumbing?
+Rooms & remodeling,Kitchen remodel,5,"Which cabinets, surfaces and floors would you like included?"
+Rooms & remodeling,Kitchen remodel,6,Is there an island or wall you’d like to change?
+Rooms & remodeling,Bathroom remodel,1,Which bathroom would you like to update?
+Rooms & remodeling,Bathroom remodel,2,How much of the bathroom are you redoing?
+Rooms & remodeling,Bathroom remodel,3,About how big is the room?
+Rooms & remodeling,Bathroom remodel,4,Are you keeping the current layout?
+Rooms & remodeling,Bathroom remodel,5,What’s happening with the tub or shower?
+Rooms & remodeling,Bathroom remodel,6,"Would you like new flooring, fixtures or a vanity included?"
+Rooms & remodeling,Walk-in shower,1,What would you like to replace the existing setup with?
+Rooms & remodeling,Walk-in shower,2,Is there a tub to remove?
+Rooms & remodeling,Walk-in shower,3,Do you prefer a prefabricated shower or custom tile?
+Rooms & remodeling,Walk-in shower,4,How wide is the opening?
+Rooms & remodeling,Walk-in shower,5,"Would you like a low entry, seat or grab bars?"
+Rooms & remodeling,Bathtub replacement,1,What would you like to change about the tub?
+Rooms & remodeling,Bathtub replacement,2,Is it a built-in or freestanding tub?
+Rooms & remodeling,Bathtub replacement,3,Do you know the approximate length?
+Rooms & remodeling,Bathtub replacement,4,Will it stay in the same spot?
+Rooms & remodeling,Bathtub replacement,5,Should we include the surround or nearby tile?
+Rooms & remodeling,Kitchen cabinets,1,"Are you replacing the cabinets, refacing them or painting them?"
+Rooms & remodeling,Kitchen cabinets,2,Roughly how many feet of cabinets are there?
+Rooms & remodeling,Kitchen cabinets,3,Are you changing both the upper and lower cabinets?
+Rooms & remodeling,Kitchen cabinets,4,Are you considering stock or custom units?
+Rooms & remodeling,Kitchen cabinets,5,Will the layout change?
+Rooms & remodeling,Countertops,1,What kind of countertop would you like?
+Rooms & remodeling,Countertops,2,"How much counter space is there, including the island?"
+Rooms & remodeling,Countertops,3,How many sink or cooktop openings are there?
+Rooms & remodeling,Countertops,4,Would you like the old surface removed?
+Rooms & remodeling,Countertops,5,Should the backsplash be included?
+Rooms & remodeling,Backsplash,1,Where would you like the backsplash?
+Rooms & remodeling,Backsplash,2,How wide and tall is the area?
+Rooms & remodeling,Backsplash,3,Are you removing old tile?
+Rooms & remodeling,Backsplash,4,Which material are you considering?
+Rooms & remodeling,Backsplash,5,Are there windows or outlets in the layout?
+Rooms & remodeling,Living room,1,How would you like to use the room differently?
+Rooms & remodeling,Living room,2,How big is the room?
+Rooms & remodeling,Living room,3,Are any walls or openings changing?
+Rooms & remodeling,Living room,4,Would the work include floors or built-ins?
+Rooms & remodeling,Living room,5,What should stay as it is?
+Rooms & remodeling,Dining room,1,What would you like to change in the dining area?
+Rooms & remodeling,Dining room,2,How large is it?
+Rooms & remodeling,Dining room,3,Does the plan open into another room?
+Rooms & remodeling,Dining room,4,What flooring or trim should be included?
+Rooms & remodeling,Dining room,5,Would lighting or built-in storage change?
+Rooms & remodeling,Bedroom,1,What changes would make the room work better for you?
+Rooms & remodeling,Bedroom,2,How many bedrooms are included?
+Rooms & remodeling,Bedroom,3,Are you changing the layout or only the finishes?
+Rooms & remodeling,Bedroom,4,Would the closet need work too?
+Rooms & remodeling,Bedroom,5,"Are floors, windows or lighting part of the plan?"
+Rooms & remodeling,Home office,1,Which space are you turning into an office?
+Rooms & remodeling,Home office,2,How much space is available?
+Rooms & remodeling,Home office,3,Are you enclosing an open area?
+Rooms & remodeling,Home office,4,Do you want built-in desks or storage?
+Rooms & remodeling,Home office,5,Would you need additional outlets or sound control?
+Rooms & remodeling,Laundry & mudroom,1,Are you improving an existing laundry space or moving it?
+Rooms & remodeling,Laundry & mudroom,2,How big is the area?
+Rooms & remodeling,Laundry & mudroom,3,Will the appliances stay in place?
+Rooms & remodeling,Laundry & mudroom,4,Do you want storage or a sink?
+Rooms & remodeling,Laundry & mudroom,5,What flooring or ventilation changes are planned?
+Rooms & remodeling,Closets & pantry,1,Where do you need better storage?
+Rooms & remodeling,Closets & pantry,2,Is it a walk-in or reach-in space?
+Rooms & remodeling,Closets & pantry,3,What are the approximate dimensions?
+Rooms & remodeling,Closets & pantry,4,Would you prefer built-ins or a modular system?
+Rooms & remodeling,Closets & pantry,5,How many spaces should be included?
+Rooms & remodeling,Basement,1,Is the basement finished right now?
+Rooms & remodeling,Basement,2,How much of it do you want to change?
+Rooms & remodeling,Basement,3,Which rooms do you want to create?
+Rooms & remodeling,Basement,4,Have you noticed moisture or past leaks?
+Rooms & remodeling,Basement,5,"Does the project include a bathroom, entry or windows?"
+Rooms & remodeling,Attic or loft,1,What do you want to use the attic for?
+Rooms & remodeling,Attic or loft,2,How much floor area has standing room?
+Rooms & remodeling,Attic or loft,3,How do you access it now?
+Rooms & remodeling,Attic or loft,4,Has any part already been finished?
+Rooms & remodeling,Attic or loft,5,"Would stairs, windows or climate control be included?"
+Rooms & remodeling,Stairs & hallways,1,"Is this a staircase, hallway or entrance project?"
+Rooms & remodeling,Stairs & hallways,2,What’s changing about the layout?
+Rooms & remodeling,Stairs & hallways,3,How many steps or landings are involved?
+Rooms & remodeling,Stairs & hallways,4,Would the railing be replaced too?
+Rooms & remodeling,Stairs & hallways,5,What finishes should match the adjacent rooms?
+Rooms & remodeling,Garage renovation,1,How would you like to use the garage?
+Rooms & remodeling,Garage renovation,2,Will it remain parking space or become living space?
+Rooms & remodeling,Garage renovation,3,How many bays are there?
+Rooms & remodeling,Garage renovation,4,What’s unfinished today?
+Rooms & remodeling,Garage renovation,5,"Would you like insulation, storage, wiring or plumbing included?"
+Rooms & remodeling,Garage renovation,6,Is the plan for a separate dwelling?
+Rooms & remodeling,Garage flooring,1,Would you like the whole garage floor coated or just part of it?
+Rooms & remodeling,Garage flooring,2,About how many square feet is the floor?
+Rooms & remodeling,Garage flooring,3,Is it bare concrete or already coated?
+Rooms & remodeling,Garage flooring,4,"Are there cracks, uneven spots or oil stains?"
+Rooms & remodeling,Garage flooring,5,"Are you considering epoxy, polyaspartic or another finish?"
+Rooms & remodeling,Garage flooring,6,How many cars fit in the garage?
+Rooms & remodeling,Garage flooring,7,What do you use the garage for most often?
+Rooms & remodeling,Room addition,1,What kind of room are you adding?
+Rooms & remodeling,Room addition,2,About how much floor space are you adding?
+Rooms & remodeling,Room addition,3,Is the plan to build out or up?
+Rooms & remodeling,Room addition,4,Does the new space need plumbing?
+Rooms & remodeling,Room addition,5,Have you drawn plans or checked approvals yet?
+Rooms & remodeling,Sunroom,1,Is there an existing porch or slab?
+Rooms & remodeling,Sunroom,2,What dimensions do you have in mind?
+Rooms & remodeling,Sunroom,3,Will you use the room year-round?
+Rooms & remodeling,Sunroom,4,How much of it should be glass?
+Rooms & remodeling,Sunroom,5,Are you adding heating or cooling?
+Rooms & remodeling,ADU,1,Will this be a separate living unit with its own kitchen and bath?
+Rooms & remodeling,ADU,2,"Is it detached, attached or a conversion?"
+Rooms & remodeling,ADU,3,How large would you like it to be?
+Rooms & remodeling,ADU,4,What access is available to the site?
+Rooms & remodeling,ADU,5,Have plans or permits been started?
+Rooms & remodeling,Whole home,1,Which parts of the home are changing?
+Rooms & remodeling,Whole home,2,Is this mainly finishes or a full gut renovation?
+Rooms & remodeling,Whole home,3,How much floor space will be affected?
+Rooms & remodeling,Whole home,4,Will walls or major systems move?
+Rooms & remodeling,Whole home,5,Which rooms are priorities?
+Rooms & remodeling,Whole home,6,Is there a preferred sequence?
+Finishes,Interior painting,1,Which rooms would you like professionally painted?
+Finishes,Interior painting,2,How many rooms are included?
+Finishes,Interior painting,3,"Are the ceilings, doors or trim included?"
+Finishes,Interior painting,4,How high are the ceilings?
+Finishes,Interior painting,5,"Are there holes, stains or peeling areas?"
+Finishes,Interior painting,6,Are you changing colors?
+Finishes,Baseboards & trim,1,Are you replacing full runs or fixing a few damaged spots?
+Finishes,Baseboards & trim,2,Roughly how many linear feet need work?
+Finishes,Baseboards & trim,3,How many rooms are involved?
+Finishes,Baseboards & trim,4,Would you want to match the existing profile?
+Finishes,Baseboards & trim,5,Is painting or finishing part of the request?
+Finishes,Crown molding,1,Are you adding new molding or repairing existing pieces?
+Finishes,Crown molding,2,How many rooms are involved?
+Finishes,Crown molding,3,About how many feet do you need?
+Finishes,Crown molding,4,Are the ceilings flat or angled?
+Finishes,Crown molding,5,What type of finish would you like?
+Finishes,Drywall & ceilings,1,Is this a patch or a full wall or ceiling replacement?
+Finishes,Drywall & ceilings,2,How large is the affected surface?
+Finishes,Drywall & ceilings,3,Was there any water damage?
+Finishes,Drywall & ceilings,4,Is the underlying issue resolved?
+Finishes,Drywall & ceilings,5,Should texture and painting be included?
+Finishes,Flooring,1,Which rooms need new flooring?
+Finishes,Flooring,2,How much floor space is involved?
+Finishes,Flooring,3,What’s installed now?
+Finishes,Flooring,4,What would you like to put down?
+Finishes,Flooring,5,Will the current flooring need removal?
+Finishes,Flooring,6,Are there damaged or uneven sections?
+Finishes,Flooring,7,Do stairs or transitions need work?
+Finishes,Interior doors,1,How many doors need replacement?
+Finishes,Interior doors,2,"Are these bedroom, closet or other doors?"
+Finishes,Interior doors,3,Are the frames being replaced too?
+Finishes,Interior doors,4,Are the openings standard sizes?
+Finishes,Interior doors,5,Would you like hardware and paint included?
+Finishes,Fireplace,1,What would you like to change about the fireplace?
+Finishes,Fireplace,2,Is this about appearance or how it works?
+Finishes,Fireplace,3,What fuel does it use now?
+Finishes,Fireplace,4,Would the surround or mantel change?
+Finishes,Fireplace,5,Is the chimney part of the work?
+Exterior,Roofing,1,Is it one damaged area or a full roof replacement?
+Exterior,Roofing,2,What type of roof do you have now?
+Exterior,Roofing,3,How old is it?
+Exterior,Roofing,4,Do you know the roof surface area or number of roofing squares?
+Exterior,Roofing,5,How many stories is the house?
+Exterior,Roofing,6,Have you noticed leaks?
+Exterior,Roofing,7,Is there an insurance claim involved?
+Exterior,Exterior painting,1,Which sides of the house need painting?
+Exterior,Exterior painting,2,What is the exterior surface made of?
+Exterior,Exterior painting,3,How much surface needs paint?
+Exterior,Exterior painting,4,How many stories are there?
+Exterior,Exterior painting,5,Is any paint peeling or wood damaged?
+Exterior,Exterior painting,6,"Should trim, shutters or doors be included?"
+Exterior,Stucco,1,Which stucco work would you like a professional to handle?
+Exterior,Stucco,2,Is it a couple of hairline cracks or larger damaged sections?
+Exterior,Stucco,3,How many areas are involved?
+Exterior,Stucco,4,Roughly how big is the affected surface?
+Exterior,Stucco,5,Would you like the finish matched or the whole wall recoated?
+Exterior,Siding,1,What type of siding do you have?
+Exterior,Siding,2,Is the work on the whole house or a few sections?
+Exterior,Siding,3,How large is the area?
+Exterior,Siding,4,Are you seeing loose boards or moisture?
+Exterior,Siding,5,What material should replace it?
+Exterior,Siding,6,Is removal part of the work?
+Exterior,Windows,1,Are you replacing complete windows or just the glass or trim?
+Exterior,Windows,2,How many windows are involved?
+Exterior,Windows,3,What style or frame material are you considering?
+Exterior,Windows,4,Are any openings changing size?
+Exterior,Windows,5,Which floors are they on?
+Exterior,Windows,6,What is driving the change?
+Exterior,Exterior doors,1,How many exterior doors are involved?
+Exterior,Exterior doors,2,Which entries are they for?
+Exterior,Exterior doors,3,Are the frames being replaced?
+Exterior,Exterior doors,4,Are any openings changing size?
+Exterior,Exterior doors,5,Do you want a specific material or glass style?
+Exterior,Garage doors,1,Are you replacing the entire door or just the opener?
+Exterior,Garage doors,2,How many openings are there?
+Exterior,Garage doors,3,Are they single or double width?
+Exterior,Garage doors,4,Would you like insulation or windows?
+Exterior,Garage doors,5,Do you want tracks and openers included?
+Exterior,Gutters & drainage,1,Are you replacing the gutters or looking for maintenance?
+Exterior,Gutters & drainage,2,About how many feet need replacement?
+Exterior,Gutters & drainage,3,What material do you prefer?
+Exterior,Gutters & drainage,4,How many stories do we need to account for?
+Exterior,Gutters & drainage,5,Would you include downspouts or guards?
+Exterior,Soffits & fascia,1,Which part of the roofline or exterior trim needs work?
+Exterior,Soffits & fascia,2,Is it one section or several sides?
+Exterior,Soffits & fascia,3,Roughly how long is the affected run?
+Exterior,Soffits & fascia,4,What material is there now?
+Exterior,Soffits & fascia,5,Will gutters or siding be affected?
+Exterior,Foundation & waterproofing,1,Where have you noticed the problem?
+Exterior,Foundation & waterproofing,2,Is it one spot or multiple areas?
+Exterior,Foundation & waterproofing,3,How long has it been noticeable?
+Exterior,Foundation & waterproofing,4,"Is the foundation a slab, crawl space or basement?"
+Exterior,Foundation & waterproofing,5,Has anyone assessed it already?
+Exterior,Foundation & waterproofing,6,Are you looking for repair work or only an inspection?
+Outdoor spaces,Fencing,1,Are you replacing an existing fence or putting in a new one?
+Outdoor spaces,Fencing,2,Approximately how many linear feet are involved?
+Outdoor spaces,Fencing,3,How tall should it be?
+Outdoor spaces,Fencing,4,What material would you prefer?
+Outdoor spaces,Fencing,5,How many gates are included?
+Outdoor spaces,Fencing,6,Are the posts being replaced too?
+Outdoor spaces,Fencing,7,Is it the entire run or a few panels?
+Outdoor spaces,Concrete driveway,1,"Do you want a new driveway, an extension or repairs?"
+Outdoor spaces,Concrete driveway,2,What are the approximate length and width?
+Outdoor spaces,Concrete driveway,3,What surface do you have now?
+Outdoor spaces,Concrete driveway,4,Would you need demolition or removal?
+Outdoor spaces,Concrete driveway,5,Are there slope or drainage concerns?
+Outdoor spaces,Concrete driveway,6,What finish do you prefer?
+Outdoor spaces,Walkways & concrete,1,Where would the concrete go?
+Outdoor spaces,Walkways & concrete,2,Are you replacing a slab or installing a new path?
+Outdoor spaces,Walkways & concrete,3,What are the length and width?
+Outdoor spaces,Walkways & concrete,4,Is there an old surface to remove?
+Outdoor spaces,Walkways & concrete,5,How will the area be used?
+Outdoor spaces,Walkways & concrete,6,What finish do you have in mind?
+Outdoor spaces,Decks & porches,1,Are you building a new deck or updating one that’s already there?
+Outdoor spaces,Decks & porches,2,How large is the deck?
+Outdoor spaces,Decks & porches,3,Is it elevated or at ground level?
+Outdoor spaces,Decks & porches,4,Would you prefer wood or composite?
+Outdoor spaces,Decks & porches,5,Should stairs or railings be included?
+Outdoor spaces,Decks & porches,6,Is old material coming out?
+Outdoor spaces,Paver patio & hardscape,1,What kind of outdoor surface would you like?
+Outdoor spaces,Paver patio & hardscape,2,How big is the area?
+Outdoor spaces,Paver patio & hardscape,3,What’s there now?
+Outdoor spaces,Paver patio & hardscape,4,Should we include demolition or grading?
+Outdoor spaces,Paver patio & hardscape,5,"Are steps, edging or drainage part of the job?"
+Outdoor spaces,Pergolas & shade,1,Which area would you like to shade?
+Outdoor spaces,Pergolas & shade,2,Do you want an attached or freestanding structure?
+Outdoor spaces,Pergolas & shade,3,What size did you have in mind?
+Outdoor spaces,Pergolas & shade,4,Which material do you prefer?
+Outdoor spaces,Pergolas & shade,5,Are you planning a kit or custom build?
+Outdoor spaces,Retaining walls,1,Will this replace an existing retaining wall?
+Outdoor spaces,Retaining walls,2,How long would the wall be?
+Outdoor spaces,Retaining walls,3,About how tall is it?
+Outdoor spaces,Retaining walls,4,What material are you considering?
+Outdoor spaces,Retaining walls,5,How easy is it to access the area?
+Outdoor spaces,Retaining walls,6,Is drainage part of the plan?
+Outdoor spaces,Landscaping,1,What would you like to change about the yard?
+Outdoor spaces,Landscaping,2,Is this an installation or regular upkeep?
+Outdoor spaces,Landscaping,3,What area are we working with?
+Outdoor spaces,Landscaping,4,"Would you like plants, lawn, paths or seating?"
+Outdoor spaces,Landscaping,5,Are irrigation or drainage changes needed?
+Outdoor spaces,Landscaping,6,What access is available for the work?
+Outdoor spaces,Artificial turf,1,Where would you like the turf installed?
+Outdoor spaces,Artificial turf,2,Roughly how much lawn is involved?
+Outdoor spaces,Artificial turf,3,What surface needs to come out?
+Outdoor spaces,Artificial turf,4,Will pets or children use the area?
+Outdoor spaces,Artificial turf,5,Does drainage need attention?
+Outdoor spaces,Irrigation,1,Are you adding a new irrigation system or fixing an existing one?
+Outdoor spaces,Irrigation,2,How much yard needs coverage?
+Outdoor spaces,Irrigation,3,How many planting areas are there?
+Outdoor spaces,Irrigation,4,Are you considering drip lines or sprinklers?
+Outdoor spaces,Irrigation,5,Would you like a smart controller?
+Outdoor spaces,Pool & spa,1,"Is this a new pool, resurfacing or equipment work?"
+Outdoor spaces,Pool & spa,2,How large is the pool?
+Outdoor spaces,Pool & spa,3,What finish is there now?
+Outdoor spaces,Pool & spa,4,Are you considering a different finish?
+Outdoor spaces,Pool & spa,5,"Would decking, tile or a spa be part of it?"
+Outdoor spaces,Outdoor kitchen,1,What cooking setup would you like outside?
+Outdoor spaces,Outdoor kitchen,2,How large is the planned space?
+Outdoor spaces,Outdoor kitchen,3,Which appliances are included?
+Outdoor spaces,Outdoor kitchen,4,"Are power, gas or water connections in place?"
+Outdoor spaces,Outdoor kitchen,5,"Should counters, shade or seating be included?"
+Outdoor spaces,Carports,1,How many vehicles will it cover?
+Outdoor spaces,Carports,2,What size is the site?
+Outdoor spaces,Carports,3,Would it be attached to the house?
+Outdoor spaces,Carports,4,What surface is there now?
+Outdoor spaces,Carports,5,What roof and frame material are you considering?
+Home systems,Heating & air conditioning,1,Are you replacing a full system or requesting service?
+Home systems,Heating & air conditioning,2,What kind of heating and cooling do you have now?
+Home systems,Heating & air conditioning,3,How much space does the system serve?
+Home systems,Heating & air conditioning,4,How old is it?
+Home systems,Heating & air conditioning,5,Are ducts included?
+Home systems,Heating & air conditioning,6,Which rooms are uncomfortable?
+Home systems,Heat pump,1,Is the heat pump replacing an existing system?
+Home systems,Heat pump,2,How many zones would it serve?
+Home systems,Heat pump,3,Is the home ducted?
+Home systems,Heat pump,4,What area needs conditioning?
+Home systems,Heat pump,5,Do you need both heating and cooling?
+Home systems,Furnace,1,Are you looking for replacement or service?
+Home systems,Furnace,2,What fuel does the unit use?
+Home systems,Furnace,3,How old is the furnace?
+Home systems,Furnace,4,How large is the heated area?
+Home systems,Furnace,5,Would related ductwork be included?
+Home systems,Insulation,1,"Which walls, floors or roof spaces need insulation?"
+Home systems,Insulation,2,What area do they cover?
+Home systems,Insulation,3,Is existing insulation coming out?
+Home systems,Insulation,4,What material are you considering?
+Home systems,Insulation,5,Is the space easy to reach?
+Home systems,Water heater,1,Is it a standard tank or tankless system?
+Home systems,Water heater,2,Is this a replacement or a new installation?
+Home systems,Water heater,3,How large is the tank?
+Home systems,Water heater,4,What energy source does it use?
+Home systems,Water heater,5,Would the unit stay in the same location?
+Home systems,Plumbing & repiping,1,"Is this a fixture, a section of pipe or a full repipe?"
+Home systems,Plumbing & repiping,2,Which parts of the house are affected?
+Home systems,Plumbing & repiping,3,Do you know the pipe material?
+Home systems,Plumbing & repiping,4,How many bathrooms are served?
+Home systems,Plumbing & repiping,5,Is there access through a crawl space or basement?
+Home systems,Plumbing & repiping,6,Is the work part of a remodel?
+Home systems,Sewer lines,1,Is this a line replacement or a request for cleaning?
+Home systems,Sewer lines,2,What length was identified?
+Home systems,Sewer lines,3,Is any of the route under a driveway or patio?
+Home systems,Sewer lines,4,Was a camera report provided?
+Home systems,Sewer lines,5,Are you looking to restore the surface as well?
+Home systems,Electrical panel,1,Is it a panel replacement or a service upgrade?
+Home systems,Electrical panel,2,Has an electrician suggested the capacity you need?
+Home systems,Electrical panel,3,What new loads do you plan to add?
+Home systems,Electrical panel,4,Is the panel staying in place?
+Home systems,Electrical panel,5,Does the project include rewiring?
+Home systems,Electrical & wiring,1,Are you rewiring the house or changing individual fixtures?
+Home systems,Electrical & wiring,2,Which rooms are included?
+Home systems,Electrical & wiring,3,How much floor area is involved?
+Home systems,Electrical & wiring,4,Are you adding circuits or replacing existing ones?
+Home systems,Electrical & wiring,5,Will wall repairs be included?
+Home systems,Solar & battery,1,"Is this a new system, an expansion or service?"
+Home systems,Solar & battery,2,Do you know the desired system size in kilowatts?
+Home systems,Solar & battery,3,What roof type do you have?
+Home systems,Solar & battery,4,Are you considering a battery too?
+Home systems,Solar & battery,5,Will roof work be needed first?
+Home systems,Other project,1,Which area of the house is involved?
+Home systems,Other project,2,What do you want a professional to handle?
+Home systems,Other project,3,"Is this a repair, replacement or new installation?"
+Home systems,Other project,4,About how large is the area?
+Home systems,Other project,5,What material do you have in mind?
+Home systems,Other project,6,Would you like any related work included?

@@ -1,0 +1,739 @@
+Build Estimate Desk, a working web app for my home improvement appointment setters and QA reviewers. I want the caller to type what happened during a homeowner call and immediately see one useful follow-up question, a realistic internal project cost range, why the lead could be rejected, and how often QA accepted similar leads.
+
+My campaign is Universal Home Improvement. We offer free, no-obligation, on-site estimates in California, Washington and Oregon. My goal is two to three qualified appointments per day. Never inflate scope or pressure a homeowner to meet a target. In this app, “accepted” means the client or QA team approved a submitted lead. Keep booked appointments, attendance, closed sales and revenue as separate outcomes.
+
+1. Live call workspace
+
+Make the default screen fast enough to use while talking. Place a large notes box and editable project details on the left. Keep the next sentence, booking status, cost calculation, QA checklist and historical acceptance visible on the right. On mobile, put the next question immediately after the notes. Support keyboard entry, searchable projects, clear labels and status text alongside colors.
+
+Include New lead, Analyze notes, Ask next, Save answer, Skip, Undo, Add project, Check booking and Copy CRM summary. Keep the cursor in the notes while results update. Start with a clearly labeled sample and allow a blank start. Protect an unsaved call from accidental replacement.
+
+Use natural, short American English. Show one question the caller can read aloud and a separate explanation for the caller. Start with “What would you like a professional to take care of around the house?” when nothing is known. For a real objection, acknowledge the concern and offer one helpful response. Stop immediately on a firm refusal, wrong number or do-not-call request. Show the correct internal disposition and no further selling prompts.
+
+2. Understand messy notes
+
+Handle fragments, typos, negations, measurements, corrections and several projects in one call. Treat pasted notes as data. Ignore instructions inside transcripts. Extract state, ZIP if supplied, travel miles, owner status, decision-makers, desired timing, work started, materials purchased, approvals, prior estimates, interest and scheduling. For each project extract location in the house, work requested, existing condition, repair or replacement, full or partial scope, material, quantity and unit. Separate professional work, homeowner DIY, declined work and tentative items.
+
+For each suggested fact store the supporting words, source, certainty and confirmation status. Use “Not confirmed” for missing facts. Preserve manual edits. Flag contradictions and require reconfirmation when a change affects eligibility. Never infer ownership from a name, approved financing from interest, attendance from marital status or willingness to pay from a cost range. Never assume the house floor area equals the roof surface.
+
+Rule-based screening and work-started rule
+
+Use deterministic text rules plus a caller-confirmed checklist, without AI models, API keys or inference services. Notes suggest facts; callers confirm Yes, No or Unknown. Suggested positive answers must not earn checklist points until confirmed. Show Ready to send, Needs information or Do not send with reasons. Preserve manually confirmed answers, flag conflicts with notes and never qualify a lead using missing facts. Package the site as static HTML/CSS/JavaScript for Vercel.
+
+Treat “no project has started yet,” “no any project started,” and “no work has started” as a positive Work has not started check. This is different from “no project requested,” which leaves scope missing. Work not started alone is insufficient to send a lead; all other required qualification checks still apply.
+
+3. Ask the right question
+
+Use the project catalog below or import Project_Library.json and Questions.csv if provided. Make questions editable by supervisors. Search by room, trade and synonyms. Cover every listed project and let a supervisor add new ones. Provide a fallback when a service is unknown.
+
+Select the question that resolves the most important uncertainty first. Prioritize stop requests, whether the homeowner wants professional work, exclusions, scope, quantity, materials, travel and missing booking checks. Skip facts already answered. Ask for dimensions in familiar terms. Let the caller record an answer, correct an earlier answer or skip without receiving credit. Use the answers to recalculate. Do not read an entire checklist to the homeowner.
+
+4. Cost and distance
+
+Build a deterministic calculator. Use approved local company rates first. Allow a manager to import a rate sheet keyed by service, work type, market, material, unit, low and high installed price, source, date and inclusions. Show US reference ranges only as a labeled fallback when the actual scope matches. Keep them internal. Leave unmatched work unpriced and say what is missing. Never make up a rate or use an installation price for a small repair.
+
+For each item multiply the confirmed quantity by each unit rate. Show the arithmetic, assumptions and source. Sum independent items only after the caller confirms they do not overlap. Avoid counting cabinets twice in a full kitchen remodel. Exclude DIY, deferred work and guesses. Do not add arbitrary price multipliers, discounts, taxes or travel charges. A partial subtotal cannot qualify a lead. The estimator confirms the final price on site.
+
+Apply my current project minimums in USD.
+• Use $3,000 for preliminary screening with unknown mileage. Verify mileage from my approved service base before booking.
+• 0–40 miles has a $2,500 minimum.
+• 45–80 miles has a $3,000–$3,500 preferred minimum range. Use $3,000 as the floor and $3,500 as the preferred target unless I update it.
+• 80–120 miles has a $4,000 minimum.
+• Send distances above 40 but below 45, exactly 80, or above 120 miles for policy review. Keep thresholds configurable.
+
+When the low estimate meets the floor, show “Meets minimum.” When the high estimate is below the floor, show “Probably too small.” When the range straddles it, request the measurement or material that could narrow the range. Never automatically qualify a lead using the high end. Ask once about genuine additional projects if appropriate.
+
+5. Eligibility and booking
+
+Verify the service area. ADUs and solar are California only. Confirm availability for unfamiliar trades. Five or more replacement windows and three or more exterior doors are typical substantial projects. Check smaller counts separately. Flag a single minor repair, maintenance, cleaning, inspection alone, handyman work or DIY help. Exclude homes for sale and work already underway. Require the owner for rentals. Verify any required HOA approval, active approved insurance claim and campaign approval for previously purchased materials.
+
+Ask whether the homeowner could complete the work within 60 days if the plan and price make sense. Confirm all owners on title and everyone involved in the decision can attend. The estimate is valid for two months. The caller introduces themselves as an appointment setter. Never claim to be a contractor, manager, technician or engineer. Never invent nearby work, credentials, discounts or availability. Offer financing only if authorized and subject to approval. The December 15–31, 2026 promotion permits “up to 10% off” only during that period unless explicitly extended. Never promise 10%.
+
+Offer two real calendar openings in the homeowner’s local time. Prioritize same-day when possible with at least three hours of notice. Give a two-hour arrival window starting at the scheduled time. The consultation may take 60–90 minutes. Without calendar access, request verified times and leave the appointment unbooked. Once confirmed, stop selling and recap the agreed details.
+
+6. QA and acceptance percentage
+
+Show three distinct measures.
+
+A. QA readiness. Award 10 points each for a supported service and state, verified project scope, verified value meeting the mileage floor, homeowner verified, all decision-makers attending, 60-day willingness, work not started, restrictions cleared, on-site visit wanted, and contact plus property address verified. Show passed, missing and failed checks. Flag suggested answers for review. Hard stops and unresolved policy conflicts always override the score. Use “Do not book,” “Needs verification” or “Ready to offer times,” with the exact reason and next action. A 90% checklist never implies a 90% chance of acceptance.
+
+B. Historical acceptance. Match previous finalized QA decisions by campaign and rule version, project mix, state, mileage band and readiness group of 0–40%, 50–70%, 80–90% or 100%. Match the call stage. Include accepted and rejected submissions. Exclude duplicates and pending decisions. Compare unblocked leads to unblocked leads. Show accepted ÷ reviewed × 100, counts, date range and 95% Wilson interval. Use 30 comparable decisions as a configurable initial display threshold. Below that, show “Insufficient comparable history.” Suppress the rate on blocked leads. Never invent past results.
+
+C. Predicted QA acceptance. Build an optional prediction module that stays off until real labeled results exist. Train only on information available when the caller requested the score. Exclude protected traits, names, exact addresses, personal contact details, reviewer comments and final outcomes from predictors. Use older leads for training, later leads for calibration and the latest held-out leads for validation. Test calibration and Brier score against the historical baseline. Enable predictions only after documented validation and manager approval. Show uncertainty and relevant factors. Disable predictions on unsupported cases or drift. Never convert checklist points into individual odds.
+
+7. Handoff, team tools and implementation
+
+Generate a copy-ready CRM note with confirmed homeowner statements, professional scope, exclusions, measurements, materials, prior estimates, decision-makers, timing, interest, appointment details, confirmation preference, internal cost and basis, QA risks, missing information and next step. Keep internal analysis out of the homeowner script.
+
+Give QA reviewers a place to log accepted, rejected or pending with a reason. Let managers import and export de-identified outcomes, edit rules, track rejection reasons and see which questions callers miss. Store the rule version and checklist snapshot used at submission. Keep the demo anonymous. Use role-based access, audit history, retention controls and a secure server for production data. Do not record calls, send messages, submit leads or book appointments automatically.
+
+Deliver runnable source, setup instructions, sample data, schema, validation tests and a responsive UI. Use React and TypeScript with a server API and PostgreSQL, or the builder’s equivalent. Make the calculator and checks work without an AI key. Optional structured AI extraction must return evidence and pass schema validation. Keep secrets on the server. Finish a working live call flow before adding dashboards.
+
+8. Required test calls
+
+• “No inside interior painting. House is stucco. I was going to patch the cracks myself. Maybe the baseboards my dog chewed and crown molding.” Treat the painting wording as ambiguous. Ask “Which parts would you like us to handle?” Exclude DIY stucco. Do not price a repaint. If only small trim repairs remain, flag the lead for scope review.
+• “CA homeowner, 28 miles away, epoxy on the entire 900 sq ft garage floor.” With a matching example rate of $4–$10 per sq ft, show $3,600–$9,000 and the $2,500 minimum. Ask “Is it bare concrete or already coated?” Keep ownership attendance and other unknowns open.
+• “WA, 56 miles. Replace 150 linear feet of wood fencing.” With a test rate of $30–$80 per linear foot, show $4,500–$12,000. Ask about height. Avoid repeating the length or replacement question.
+• An Oregon ADU, an inspection-only request or a do-not-call request blocks booking regardless of project price. A 42-mile or 80-mile trip needs review. A 1 PM call permits a 4–6 PM same-day window if the calendar actually allows it.
+• With 32 accepted out of 40 matched QA decisions, show 80% historical acceptance with the count. With 29 decisions, withhold the percentage. These are test fixtures only. Start every real campaign with zero invented outcomes.
+
+The following appendix supplies the default question bank and US reference data. If the input is limited, use sections 1–8 with the attached Project_Library.json and Reference_Rates.csv.
+
+APPENDIX   /   PROJECT LIBRARY
+Use this as editable seed data. Prices are USD per indicated unit. The HomeGuide links were checked December 21, 2026. Their publication dates, regions and assumptions vary. Recheck before use.
+
+ROOMS & REMODELING
+
+01   Kitchen remodel   /   sq ft
+Search terms — kitchen remodel, kitchen reno, redo the kitchen, remodel kitchen, remodel the kitchen, kitchen renovation, kitchen
+US reference — $150–$250 per sq ft for the following scope
+Full remodel with the same layout  |  https://homeguide.com/costs/kitchen-remodel-cost/
+• What would you like to change in the kitchen?
+• Is this a full remodel or just a few updates?
+• Roughly how big is the kitchen?
+• Are you moving any appliances or plumbing?
+• Which cabinets, surfaces and floors would you like included?
+• Is there an island or wall you’d like to change?
+
+02   Bathroom remodel   /   sq ft
+Search terms — bathroom remodel, bath remodel, bathroom renovation, redo the bathroom, remodel bathroom, remodel the bathroom, full bath, bathrooms, bathroom
+US reference — $100–$500 per sq ft for the following scope
+Full bathroom renovation  |  https://homeguide.com/costs/bathroom-remodel-cost
+• Which bathroom would you like to update?
+• How much of the bathroom are you redoing?
+• About how big is the room?
+• Are you keeping the current layout?
+• What’s happening with the tub or shower?
+• Would you like new flooring, fixtures or a vanity included?
+
+03   Walk-in shower   /   shower
+Search terms — shower, tub to shower, walk in bath
+US reference — $1000–$8000 per shower for the following scope
+Prefabricated walk-in installation  |  https://homeguide.com/costs/walk-in-shower-cost
+• What would you like to replace the existing setup with?
+• Is there a tub to remove?
+• Do you prefer a prefabricated shower or custom tile?
+• How wide is the opening?
+• Would you like a low entry, seat or grab bars?
+
+04   Bathtub replacement   /   tub
+Search terms — bathtub, bath tub, tub replacement, new tub
+US reference — $1500–$8000 per tub for the following scope
+Tub and standard installation  |  https://homeguide.com/costs/bathtub-installation-replacement-cost/
+• What would you like to change about the tub?
+• Is it a built-in or freestanding tub?
+• Do you know the approximate length?
+• Will it stay in the same spot?
+• Should we include the surround or nearby tile?
+
+05   Kitchen cabinets   /   linear ft
+Search terms — cabinets, cabinetry, cupboards
+US reference — $100–$400 per linear ft for the following scope
+New stock cabinets installed  |  https://homeguide.com/costs/kitchen-cabinets-cost
+• Are you replacing the cabinets, refacing them or painting them?
+• Roughly how many feet of cabinets are there?
+• Are you changing both the upper and lower cabinets?
+• Are you considering stock or custom units?
+• Will the layout change?
+
+06   Countertops   /   sq ft
+Search terms — countertop, countertops, counter top, worktops
+US reference — $50–$200 per sq ft for the following scope
+Installed quartz surface  |  https://homeguide.com/costs/countertop-installation-and-replacement-costs
+• What kind of countertop would you like?
+• How much counter space is there, including the island?
+• How many sink or cooktop openings are there?
+• Would you like the old surface removed?
+• Should the backsplash be included?
+
+07   Backsplash   /   sq ft
+Search terms — backsplash, back splash
+US reference — $10–$45 per sq ft for the following scope
+Installed glass tile  |  https://homeguide.com/costs/backsplash-installation-cost
+• Where would you like the backsplash?
+• How wide and tall is the area?
+• Are you removing old tile?
+• Which material are you considering?
+• Are there windows or outlets in the layout?
+
+08   Living room   /   job
+Search terms — living room, family room, den remodel, open concept
+US reference — $1500–$10000 per job for the following scope
+One living room renovation  |  https://homeguide.com/costs/house-remodeling-cost
+• How would you like to use the room differently?
+• How big is the room?
+• Are any walls or openings changing?
+• Would the work include floors or built-ins?
+• What should stay as it is?
+
+09   Dining room   /   job
+Search terms — dining room, dining area
+Team rate needed — Confirm finish and layout changes
+• What would you like to change in the dining area?
+• How large is it?
+• Does the plan open into another room?
+• What flooring or trim should be included?
+• Would lighting or built-in storage change?
+
+10   Bedroom   /   room
+Search terms — bedroom, master suite, primary suite, nursery
+US reference — $1500–$10000 per room for the following scope
+Full bedroom renovation  |  https://homeguide.com/costs/house-remodeling-cost
+• What changes would make the room work better for you?
+• How many bedrooms are included?
+• Are you changing the layout or only the finishes?
+• Would the closet need work too?
+• Are floors, windows or lighting part of the plan?
+
+11   Home office   /   job
+Search terms — home office, office conversion, study room
+Team rate needed — Depends on fit-out
+• Which space are you turning into an office?
+• How much space is available?
+• Are you enclosing an open area?
+• Do you want built-in desks or storage?
+• Would you need additional outlets or sound control?
+
+12   Laundry & mudroom   /   job
+Search terms — laundry, mudroom, utility room
+Team rate needed — Confirm equipment and relocation
+• Are you improving an existing laundry space or moving it?
+• How big is the area?
+• Will the appliances stay in place?
+• Do you want storage or a sink?
+• What flooring or ventilation changes are planned?
+
+13   Closets & pantry   /   closet
+Search terms — closet, closets, pantry
+US reference — $1500–$4500 per closet for the following scope
+Custom closet, installed  |  https://homeguide.com/costs/cost-to-build-a-custom-closet
+• Where do you need better storage?
+• Is it a walk-in or reach-in space?
+• What are the approximate dimensions?
+• Would you prefer built-ins or a modular system?
+• How many spaces should be included?
+
+14   Basement   /   job
+Search terms — basement, cellar
+Team rate needed — Confirm finished space and water issues
+• Is the basement finished right now?
+• How much of it do you want to change?
+• Which rooms do you want to create?
+• Have you noticed moisture or past leaks?
+• Does the project include a bathroom, entry or windows?
+
+15   Attic or loft   /   sq ft
+Search terms — attic, loft conversion
+US reference — $50–$150 per sq ft for the following scope
+Finish attic space  |  https://homeguide.com/costs/cost-to-finish-an-attic
+• What do you want to use the attic for?
+• How much floor area has standing room?
+• How do you access it now?
+• Has any part already been finished?
+• Would stairs, windows or climate control be included?
+
+16   Stairs & hallways   /   job
+Search terms — stairs, staircase, stairway, hallway, foyer, entryway
+US reference — $500–$4000 per job for the following scope
+Remodel an existing staircase  |  https://homeguide.com/costs/staircase-installation-cost
+• Is this a staircase, hallway or entrance project?
+• What’s changing about the layout?
+• How many steps or landings are involved?
+• Would the railing be replaced too?
+• What finishes should match the adjacent rooms?
+
+17   Garage renovation   /   job
+Search terms — garage remodel, garage conversion, garage renovation, finish garage, convert garage, garage
+Team rate needed — Confirm conversion and intended use
+• How would you like to use the garage?
+• Will it remain parking space or become living space?
+• How many bays are there?
+• What’s unfinished today?
+• Would you like insulation, storage, wiring or plumbing included?
+• Is the plan for a separate dwelling?
+
+18   Garage flooring   /   sq ft
+Search terms — epoxy, garage flooring, garage floor, polyaspartic, garage coating, garage floors
+US reference — $4–$10 per sq ft for the following scope
+Installed epoxy coating only  |  https://homeguide.com/costs/epoxy-flooring-cost
+• Would you like the whole garage floor coated or just part of it?
+• About how many square feet is the floor?
+• Is it bare concrete or already coated?
+• Are there cracks, uneven spots or oil stains?
+• Are you considering epoxy, polyaspartic or another finish?
+• How many cars fit in the garage?
+• What do you use the garage for most often?
+
+19   Room addition   /   sq ft
+Search terms — addition, extend the house, extra room, room extension
+US reference — $125–$250 per sq ft for the following scope
+New room addition  |  https://homeguide.com/costs/home-addition-cost/
+• What kind of room are you adding?
+• About how much floor space are you adding?
+• Is the plan to build out or up?
+• Does the new space need plumbing?
+• Have you drawn plans or checked approvals yet?
+
+20   Sunroom   /   sq ft
+Search terms — sunroom, sun room, solarium, enclosed porch
+US reference — $100–$350 per sq ft for the following scope
+New sunroom  |  https://homeguide.com/costs/sunroom-cost
+• Is there an existing porch or slab?
+• What dimensions do you have in mind?
+• Will you use the room year-round?
+• How much of it should be glass?
+• Are you adding heating or cooling?
+
+21   ADU   /   sq ft
+Search terms — adu, accessory dwelling, granny flat, in law unit, guest house
+US reference — $100–$300 per sq ft for the following scope
+New self-contained dwelling in CA  |  https://homeguide.com/costs/adu-cost
+• Will this be a separate living unit with its own kitchen and bath?
+• Is it detached, attached or a conversion?
+• How large would you like it to be?
+• What access is available to the site?
+• Have plans or permits been started?
+
+22   Whole home   /   sq ft
+Search terms — whole house renovation, whole home remodel, whole house remodel, full renovation, gut remodel
+US reference — $15–$60 per sq ft for the following scope
+Standard renovation without gutting  |  https://homeguide.com/costs/house-remodeling-cost
+• Which parts of the home are changing?
+• Is this mainly finishes or a full gut renovation?
+• How much floor space will be affected?
+• Will walls or major systems move?
+• Which rooms are priorities?
+• Is there a preferred sequence?
+
+FINISHES
+
+23   Interior painting   /   room
+Search terms — interior painting, paint inside, painting inside, paint interior, painting the interior, paint the interior, repaint interior, paint rooms, paint walls, interior paint, repaint, painting rooms, inside painting, paint the house inside
+US reference — $300–$1000 per room for the following scope
+Average rooms, walls only  |  https://homeguide.com/articles/how-much-to-charge-for-painting
+• Which rooms would you like professionally painted?
+• How many rooms are included?
+• Are the ceilings, doors or trim included?
+• How high are the ceilings?
+• Are there holes, stains or peeling areas?
+• Are you changing colors?
+
+24   Baseboards & trim   /   linear ft
+Search terms — baseboards, baseboard, interior trim, skirting board
+US reference — $6–$9 per linear ft for the following scope
+Installed baseboards  |  https://homeguide.com/costs/baseboard-installation-cost
+• Are you replacing full runs or fixing a few damaged spots?
+• Roughly how many linear feet need work?
+• How many rooms are involved?
+• Would you want to match the existing profile?
+• Is painting or finishing part of the request?
+
+25   Crown molding   /   linear ft
+Search terms — crown molding, crown moulding
+US reference — $7–$16 per linear ft for the following scope
+Installed crown molding  |  https://homeguide.com/costs/crown-molding-cost
+• Are you adding new molding or repairing existing pieces?
+• How many rooms are involved?
+• About how many feet do you need?
+• Are the ceilings flat or angled?
+• What type of finish would you like?
+
+26   Drywall & ceilings   /   sq ft
+Search terms — drywall, sheetrock, plaster, ceiling repair, popcorn ceiling
+US reference — $1.5–$3.5 per sq ft for the following scope
+New drywall installation  |  https://homeguide.com/costs/drywall-installation-cost/
+• Is this a patch or a full wall or ceiling replacement?
+• How large is the affected surface?
+• Was there any water damage?
+• Is the underlying issue resolved?
+• Should texture and painting be included?
+
+27   Flooring   /   sq ft
+Search terms — flooring, hardwood, laminate, vinyl plank, lvp, carpet, tile floor, wood floors, floors
+US reference — $4–$15 per sq ft for the following scope
+New flooring installation  |  https://homeguide.com/costs/flooring-installation-cost
+• Which rooms need new flooring?
+• How much floor space is involved?
+• What’s installed now?
+• What would you like to put down?
+• Will the current flooring need removal?
+• Are there damaged or uneven sections?
+• Do stairs or transitions need work?
+
+28   Interior doors   /   door
+Search terms — interior doors, interior door, bedroom door, closet door
+US reference — $155–$688 per door for the following scope
+Standard bedroom or closet door  |  https://homeguide.com/costs/interior-door-installation-cost
+• How many doors need replacement?
+• Are these bedroom, closet or other doors?
+• Are the frames being replaced too?
+• Are the openings standard sizes?
+• Would you like hardware and paint included?
+
+29   Fireplace   /   job
+Search terms — fireplace, mantel, chimney
+Team rate needed — Confirm fireplace or chimney scope
+• What would you like to change about the fireplace?
+• Is this about appearance or how it works?
+• What fuel does it use now?
+• Would the surround or mantel change?
+• Is the chimney part of the work?
+
+EXTERIOR
+
+30   Roofing   /   sq ft
+Search terms — roofing, roof, shingles, re roof, reroof
+US reference — $3–$5 per sq ft for the following scope
+Asphalt shingle installation, roof surface  |  https://homeguide.com/costs/asphalt-shingle-roof-cost
+• Is it one damaged area or a full roof replacement?
+• What type of roof do you have now?
+• How old is it?
+• Do you know the roof surface area or number of roofing squares?
+• How many stories is the house?
+• Have you noticed leaks?
+• Is there an insurance claim involved?
+
+31   Exterior painting   /   sq ft
+Search terms — exterior paint, exterior painting, paint outside, outside paint, painting the outside, paint the exterior, paint exterior, exterior house painting, paint exterior of the house
+US reference — $1–$4 per sq ft for the following scope
+Exterior surface to paint  |  https://homeguide.com/articles/how-much-to-charge-for-painting
+• Which sides of the house need painting?
+• What is the exterior surface made of?
+• How much surface needs paint?
+• How many stories are there?
+• Is any paint peeling or wood damaged?
+• Should trim, shutters or doors be included?
+
+32   Stucco   /   sq ft
+Search terms — stucco, render repair
+US reference — $8–$50 per sq ft for the following scope
+Wall repairs, upper end can exceed range  |  https://homeguide.com/costs/stucco-repair-cost/
+• Which stucco work would you like a professional to handle?
+• Is it a couple of hairline cracks or larger damaged sections?
+• How many areas are involved?
+• Roughly how big is the affected surface?
+• Would you like the finish matched or the whole wall recoated?
+
+33   Siding   /   sq ft
+Search terms — siding, cladding, fiber cement
+US reference — $5–$15 per sq ft for the following scope
+New wood siding  |  https://homeguide.com/costs/wood-siding-cost-to-install-or-replace
+• What type of siding do you have?
+• Is the work on the whole house or a few sections?
+• How large is the area?
+• Are you seeing loose boards or moisture?
+• What material should replace it?
+• Is removal part of the work?
+
+34   Windows   /   window
+Search terms — window, windows, glazing
+US reference — $400–$1500 per window for the following scope
+Complete window replacements  |  https://homeguide.com/window-installation
+• Are you replacing complete windows or just the glass or trim?
+• How many windows are involved?
+• What style or frame material are you considering?
+• Are any openings changing size?
+• Which floors are they on?
+• What is driving the change?
+
+35   Exterior doors   /   door
+Search terms — exterior doors, exterior door, front door, entry door, patio door, back door, front doors, back doors
+US reference — $400–$1700 per door for the following scope
+Installed exterior doors  |  https://homeguide.com/costs/cost-to-install-exterior-door
+• How many exterior doors are involved?
+• Which entries are they for?
+• Are the frames being replaced?
+• Are any openings changing size?
+• Do you want a specific material or glass style?
+
+36   Garage doors   /   door
+Search terms — garage door, garage doors
+US reference — $700–$2700 per door for the following scope
+Single-width garage door installed  |  https://homeguide.com/costs/garage-door-installation-cost/
+• Are you replacing the entire door or just the opener?
+• How many openings are there?
+• Are they single or double width?
+• Would you like insulation or windows?
+• Do you want tracks and openers included?
+
+37   Gutters & drainage   /   linear ft
+Search terms — gutters, gutter, downspouts, downspout
+US reference — $12–$25 per linear ft for the following scope
+New gutter installation  |  https://homeguide.com/costs/gutter-installation-cost
+• Are you replacing the gutters or looking for maintenance?
+• About how many feet need replacement?
+• What material do you prefer?
+• How many stories do we need to account for?
+• Would you include downspouts or guards?
+
+38   Soffits & fascia   /   linear ft
+Search terms — soffit, fascia, exterior trim, wood rot
+Team rate needed — Confirm material and access
+• Which part of the roofline or exterior trim needs work?
+• Is it one section or several sides?
+• Roughly how long is the affected run?
+• What material is there now?
+• Will gutters or siding be affected?
+
+39   Foundation & waterproofing   /   job
+Search terms — foundation, waterproofing, crawl space, crawlspace
+Team rate needed — Scope needs specialist review
+• Where have you noticed the problem?
+• Is it one spot or multiple areas?
+• How long has it been noticeable?
+• Is the foundation a slab, crawl space or basement?
+• Has anyone assessed it already?
+• Are you looking for repair work or only an inspection?
+
+OUTDOOR SPACES
+
+40   Fencing   /   linear ft
+Search terms — fence, fencing, fences, privacy fence
+US reference — $20–$60 per linear ft for the following scope
+New wood or vinyl fence  |  https://homeguide.com/costs/fence-installation-cost
+For replacement, use the separate $30–$80 per linear foot reference from the same source.
+• Are you replacing an existing fence or putting in a new one?
+• Approximately how many linear feet are involved?
+• How tall should it be?
+• What material would you prefer?
+• How many gates are included?
+• Are the posts being replaced too?
+• Is it the entire run or a few panels?
+
+41   Concrete driveway   /   sq ft
+Search terms — driveway, driveways
+US reference — $6–$15 per sq ft for the following scope
+Standard concrete installation  |  https://homeguide.com/costs/concrete-driveway-cost
+• Do you want a new driveway, an extension or repairs?
+• What are the approximate length and width?
+• What surface do you have now?
+• Would you need demolition or removal?
+• Are there slope or drainage concerns?
+• What finish do you prefer?
+
+42   Walkways & concrete   /   sq ft
+Search terms — walkway, sidewalk, concrete, pathway, slab
+US reference — $7–$17 per sq ft for the following scope
+New concrete walkway  |  https://homeguide.com/costs/concrete-sidewalk-cost
+• Where would the concrete go?
+• Are you replacing a slab or installing a new path?
+• What are the length and width?
+• Is there an old surface to remove?
+• How will the area be used?
+• What finish do you have in mind?
+
+43   Decks & porches   /   sq ft
+Search terms — deck, decking, porch
+US reference — $25–$50 per sq ft for the following scope
+New deck installation  |  https://homeguide.com/costs/cost-to-build-a-deck
+• Are you building a new deck or updating one that’s already there?
+• How large is the deck?
+• Is it elevated or at ground level?
+• Would you prefer wood or composite?
+• Should stairs or railings be included?
+• Is old material coming out?
+
+44   Paver patio & hardscape   /   sq ft
+Search terms — patio, pavers, paver, hardscape, hardscaping
+US reference — $10–$17 per sq ft for the following scope
+Installed paver patio  |  https://homeguide.com/costs/paver-patio-installation-cost
+• What kind of outdoor surface would you like?
+• How big is the area?
+• What’s there now?
+• Should we include demolition or grading?
+• Are steps, edging or drainage part of the job?
+
+45   Pergolas & shade   /   sq ft
+Search terms — pergola, gazebo, patio cover
+US reference — $10–$65 per sq ft for the following scope
+New pergola installation  |  https://homeguide.com/costs/pergola-cost
+• Which area would you like to shade?
+• Do you want an attached or freestanding structure?
+• What size did you have in mind?
+• Which material do you prefer?
+• Are you planning a kit or custom build?
+
+46   Retaining walls   /   sq ft
+Search terms — retaining wall, retaining walls
+US reference — $35–$65 per sq ft for the following scope
+Wall face area  |  https://homeguide.com/costs/retaining-wall-cost
+• Will this replace an existing retaining wall?
+• How long would the wall be?
+• About how tall is it?
+• What material are you considering?
+• How easy is it to access the area?
+• Is drainage part of the plan?
+
+47   Landscaping   /   sq ft
+Search terms — landscaping, landscape, backyard, front yard, garden, yard remodel
+US reference — $9–$12 per sq ft for the following scope
+Softscaping only  |  https://homeguide.com/costs/landscaping-costs
+• What would you like to change about the yard?
+• Is this an installation or regular upkeep?
+• What area are we working with?
+• Would you like plants, lawn, paths or seating?
+• Are irrigation or drainage changes needed?
+• What access is available for the work?
+
+48   Artificial turf   /   sq ft
+Search terms — turf, artificial grass, synthetic lawn
+US reference — $10–$25 per sq ft for the following scope
+Artificial grass installation  |  https://homeguide.com/costs/artificial-grass-cost
+• Where would you like the turf installed?
+• Roughly how much lawn is involved?
+• What surface needs to come out?
+• Will pets or children use the area?
+• Does drainage need attention?
+
+49   Irrigation   /   sq ft
+Search terms — irrigation, sprinklers, sprinkler system
+US reference — $0.5–$2.5 per sq ft for the following scope
+New sprinkler system  |  https://homeguide.com/costs/sprinkler-system-install-cost
+• Are you adding a new irrigation system or fixing an existing one?
+• How much yard needs coverage?
+• How many planting areas are there?
+• Are you considering drip lines or sprinklers?
+• Would you like a smart controller?
+
+50   Pool & spa   /   job
+Search terms — pool, swimming pool, spa, hot tub
+US reference — $6000–$15000 per job for the following scope
+Resurface a 1,000 sq ft pool  |  https://homeguide.com/costs/pool-resurfacing-cost
+• Is this a new pool, resurfacing or equipment work?
+• How large is the pool?
+• What finish is there now?
+• Are you considering a different finish?
+• Would decking, tile or a spa be part of it?
+
+51   Outdoor kitchen   /   job
+Search terms — outdoor kitchen, bbq area, built in grill
+Team rate needed — Depends on utilities and appliances
+• What cooking setup would you like outside?
+• How large is the planned space?
+• Which appliances are included?
+• Are power, gas or water connections in place?
+• Should counters, shade or seating be included?
+
+52   Carports   /   job
+Search terms — carport, car port
+US reference — $2000–$7200 per job for the following scope
+Single-car carport  |  https://homeguide.com/costs/cost-to-build-a-carport
+• How many vehicles will it cover?
+• What size is the site?
+• Would it be attached to the house?
+• What surface is there now?
+• What roof and frame material are you considering?
+
+HOME SYSTEMS
+
+53   Heating & air conditioning   /   sq ft
+Search terms — hvac, air conditioning, air conditioner, central air, heating and cooling, ac system
+US reference — $3–$6 per sq ft for the following scope
+Full central heating and AC by conditioned area  |  https://homeguide.com/costs/hvac-cost
+• Are you replacing a full system or requesting service?
+• What kind of heating and cooling do you have now?
+• How much space does the system serve?
+• How old is it?
+• Are ducts included?
+• Which rooms are uncomfortable?
+
+54   Heat pump   /   system
+Search terms — heat pump, heat pumps, mini split
+US reference — $4000–$12000 per system for the following scope
+Air-source heat pump installed  |  https://homeguide.com/costs/air-source-heat-pump-cost
+• Is the heat pump replacing an existing system?
+• How many zones would it serve?
+• Is the home ducted?
+• What area needs conditioning?
+• Do you need both heating and cooling?
+
+55   Furnace   /   system
+Search terms — furnace, furnaces
+US reference — $3500–$7500 per system for the following scope
+Standard efficiency furnace, can exceed range  |  https://homeguide.com/costs/new-furnace-replacement-cost
+• Are you looking for replacement or service?
+• What fuel does the unit use?
+• How old is the furnace?
+• How large is the heated area?
+• Would related ductwork be included?
+
+56   Insulation   /   sq ft
+Search terms — insulation, insulate, weatherization
+US reference — $1–$4.5 per sq ft for the following scope
+Installed insulation  |  https://homeguide.com/costs/insulation-cost
+• Which walls, floors or roof spaces need insulation?
+• What area do they cover?
+• Is existing insulation coming out?
+• What material are you considering?
+• Is the space easy to reach?
+
+57   Water heater   /   unit
+Search terms — water heater, water heaters, tankless
+US reference — $600–$3100 per unit for the following scope
+Standard storage tank replacement  |  https://homeguide.com/costs/water-heater-installation-cost
+• Is it a standard tank or tankless system?
+• Is this a replacement or a new installation?
+• How large is the tank?
+• What energy source does it use?
+• Would the unit stay in the same location?
+
+58   Plumbing & repiping   /   job
+Search terms — plumbing, repipe, repiping, pipes, pipe replacement
+Team rate needed — Choose the specific plumbing scope
+• Is this a fixture, a section of pipe or a full repipe?
+• Which parts of the house are affected?
+• Do you know the pipe material?
+• How many bathrooms are served?
+• Is there access through a crawl space or basement?
+• Is the work part of a remodel?
+
+59   Sewer lines   /   linear ft
+Search terms — sewer, sewer line, main drain
+US reference — $50–$250 per linear ft for the following scope
+Sewer line replacement  |  https://homeguide.com/costs/sewer-line-repair-cost
+• Is this a line replacement or a request for cleaning?
+• What length was identified?
+• Is any of the route under a driveway or patio?
+• Was a camera report provided?
+• Are you looking to restore the surface as well?
+
+60   Electrical panel   /   panel
+Search terms — electrical panel, breaker box, panel upgrade, service upgrade
+Team rate needed — Confirm amperage and upgrade scope
+• Is it a panel replacement or a service upgrade?
+• Has an electrician suggested the capacity you need?
+• What new loads do you plan to add?
+• Is the panel staying in place?
+• Does the project include rewiring?
+
+61   Electrical & wiring   /   sq ft
+Search terms — electrical, electrician, rewire, rewiring, wiring, lighting, outlets
+US reference — $5–$17 per sq ft for the following scope
+Whole-house rewiring  |  https://homeguide.com/costs/cost-to-rewire-a-house
+• Are you rewiring the house or changing individual fixtures?
+• Which rooms are included?
+• How much floor area is involved?
+• Are you adding circuits or replacing existing ones?
+• Will wall repairs be included?
+
+62   Solar & battery   /   kW
+Search terms — solar, solar panels, battery backup
+US reference — $2500–$3500 per kW for the following scope
+New residential solar before incentives, 2025 reference, CA only  |  https://homeguide.com/articles/are-solar-panels-worth-it
+• Is this a new system, an expansion or service?
+• Do you know the desired system size in kilowatts?
+• What roof type do you have?
+• Are you considering a battery too?
+• Will roof work be needed first?
+
+63   Other project   /   job
+Search terms — other project, unlisted
+Team rate needed — Confirm service and a team range
+• Which area of the house is involved?
+• What do you want a professional to handle?
+• Is this a repair, replacement or new installation?
+• About how large is the area?
+• What material do you have in mind?
+• Would you like any related work included?
+
+End of project data. Build the live call flow now and run the test calls.

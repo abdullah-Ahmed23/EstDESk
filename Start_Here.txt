@@ -1,0 +1,37 @@
+ESTIMATE DESK   /   FREE ESTIMATES
+
+Notes + confirmed checklist (no AI)
+
+1. Open Estimate_Desk.html or double-click Start_Estimate_Desk.cmd. No Python, Ollama, server or API key is needed.
+2. Type the caller’s notes. The app suggests project details and qualification answers using text rules.
+3. Confirm the scope, quantity, rate and each checklist answer. Suggested Yes answers do not earn points until you click Yes. Use Unknown for missing facts.
+4. Read Ready to send, Needs information or Do not send, along with the reasons. Ready to send means the required screening checks passed; it does not guarantee QA acceptance or submit anything.
+
+“No project has started yet” and “no work has started” count positively toward Work has not started. Requested work, eligibility, ownership, value and the remaining checks still need confirmation. No requested project does not qualify by itself.
+
+Notes stay in the browser and are not sent to an AI provider. Rule matching is limited: always review suggestions, especially negatives, mixed projects and unclear wording. Copy the CRM summary before closing or refreshing.
+
+Vercel hosting: see DEPLOY_VERCEL.md. The build publishes only public/index.html. No environment variables or backend are required.
+
+Try a call
+
+1. Open Estimate_Desk.html in a current browser. It works offline. Start with Garage coating or select New lead. Use project facts only. Leave names, phone numbers, emails and street addresses in your approved CRM.
+2. Type “Owner confirmed, WA, 56 miles. Wants to replace 150 linear feet of wood fencing.” Check the detected project and quantity. The next question should ask about fence height.
+3. Verify the assumed work and rate. Choose Edit rate to replace the US reference values with approved unit prices for this lead. With several projects, select each requested scope and check for overlap. Do not add an item the owner intends to handle.
+4. Review the highlighted question. Save answers under Project questions. Enter measurements and qualification decisions in the fields above. Answer text is included in the summary. Only the numeric fields control prices. Use the review checkboxes to confirm each detail.
+5. Choose CRM summary and copy the result before closing, refreshing or starting a new call. The app does not dial, record, listen, send notes, sync to a CRM or book anything. The appointment check validates a proposed time. Check the calendar separately.
+
+What the numbers mean
+
+• The range is an internal screening estimate. The linked national references cover 51 project types with a separate fencing replacement rate. Twelve project types require your own rates. Availability and local prices need verification. Prototype pricing changes apply to the active call only.
+• QA readiness measures ten checks. Verify each suggested answer by clicking the correct choice. Resolve all holds before offering times. The mileage setup uses a $3,000 default, a $2,500 local exception, $3,000 with a $3,500 preference at 45–80 miles, and $4,000 at 80–120 miles. Review the gap above 40 and below 45 miles, exactly 80 miles and distances over 120 miles.
+• Past acceptance describes real QA decisions for comparable leads. After verifying the scope and location for an unblocked lead, use Enter team results. Enter the total reviewed and the accepted count for the exact matching group shown. Example for testing only — 32 accepted from 40 reviewed yields 80%. Do not mix test counts and real results. Saving replaces that group’s previous counts. This demo uses 30 decisions as a display threshold. It cannot predict an individual lead’s outcome.
+• The demo uses local text matching, so recheck ambiguous notes and negatives. Read notes again rebuilds suggested fields and discards manual pricing. No raw call notes are saved by the app. Aggregated QA counts stay in this browser when local storage is available. Clear them under Rates & QA. Browser privacy settings can disable persistence.
+
+Build the team version
+
+Paste Call_QA_Builder_Prompt.txt into your app builder. It contains the complete question and rate appendix. For a smaller input, paste sections 1–8 with Project_Library.json and Reference_Rates.csv attached. The prompt describes the production features, including supervisor access, team pricing imports, calendar integration and a future validated prediction model.
+
+Questions.csv contains 340 editable questions grouped into 63 project types. Reference_Rates.csv provides sources and blank company price columns. Project_Library.json contains the searchable catalog. Changing an external file does not rewrite the offline demo.
+
+QA_Outcomes_Template.csv is a blank template for collecting the evidence needed for the team version. Use one random ID per submitted lead, ISO dates, a consistent project name or sorted combination, and the checks at submission. Record each final QA decision as accepted or rejected. Keep pending separate and omit contact details. Aggregate matching decisions before using Enter team results. The offline demo accepts counts only.
